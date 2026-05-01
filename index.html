@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador de Acrílico</title>
+
+  <style>
+    /* =========================
+       DISEÑO
+    ========================= */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #050505, #1a1a1a);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .header h1 {
+      color: #ffd000;
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      color: #d1d1d1;
+    }
+
+    .calculator-card {
+      background: #111111;
+      border: 1px solid #ffd000;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 0 30px rgba(255, 208, 0, 0.18);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    /* =========================
+       CAMPOS DEL FORMULARIO
+    ========================= */
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 8px;
+      color: #ffd000;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      background: #202020;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #ffd000;
+      box-shadow: 0 0 8px rgba(255, 208, 0, 0.4);
+    }
+
+    /* =========================
+       BOTONES
+    ========================= */
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    button {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .calculate-btn {
+      background: #ffd000;
+      color: #000000;
+    }
+
+    .calculate-btn:hover {
+      background: #ffea61;
+      transform: translateY(-2px);
+    }
+
+    .reset-btn {
+      background: #2b2b2b;
+      color: #ffffff;
+      border: 1px solid #555;
+    }
+
+    .reset-btn:hover {
+      background: #3a3a3a;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       RESULTADOS
+    ========================= */
+
+    .result-section {
+      margin-top: 30px;
+      background: #050505;
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px solid #333;
+    }
+
+    .result-section h2 {
+      color: #ffd000;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #222;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .result-item span:first-child {
+      color: #cccccc;
+      font-size: 1rem;
+    }
+
+    .result-item span:last-child {
+      color: #ffffff;
+      font-weight: bold;
+      text-align: right;
+      font-size: 1.2rem;
+    }
+
+    .main-price span:last-child {
+      color: #ffd000;
+      font-size: 1.7rem;
+    }
+
+    .error {
+      margin-top: 20px;
+      color: #ff6666;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+    }
+
+    @media (max-width: 750px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Cotizador de Acrílico</h1>
+      <p>Calculadora de precios para cortes de acrílico a medida</p>
+    </div>
+
+    <div class="calculator-card">
+
+      <!-- =========================
+           FORMULARIO
+      ========================== -->
+      <div class="grid">
+        <div class="input-group">
+          <label for="width">Ancho de la pieza en cm</label>
+          <input type="text" id="width" placeholder="Ej. 60" title="Ancho de la pieza en centímetros" />
+        </div>
+
+        <div class="input-group">
+          <label for="height">Alto de la pieza en cm</label>
+          <input type="text" id="height" placeholder="Ej. 40" title="Alto de la pieza en centímetros" />
+        </div>
+
+        <div class="input-group">
+          <label for="thickness">Espesor del acrílico</label>
+          <select id="thickness" title="Selecciona el espesor del acrílico">
+            <option value="">Seleccionar espesor</option>
+            <option value="3">3 mm</option>
+            <option value="6">6 mm</option>
+            <option value="9">9 mm</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="sheetPrice">Precio de la lámina completa</label>
+          <input type="text" id="sheetPrice" placeholder="Ej. 1230" title="Precio de la lámina completa" />
+        </div>
+
+        <div class="input-group">
+          <label for="quantity">Cantidad de piezas</label>
+          <input type="text" id="quantity" placeholder="Ej. 1" title="Cantidad de piezas solicitadas" />
+        </div>
+      </div>
+
+      <!-- =========================
+           BOTONES
+      ========================== -->
+      <div class="buttons">
+        <button class="calculate-btn" onclick="calculatePrice()">Calcular</button>
+        <button class="reset-btn" onclick="resetForm()">Limpiar</button>
+      </div>
+
+      <div id="errorMessage" class="error">
+        Error al ingresar datos, por favor revisa.
+      </div>
+
+      <!-- =========================
+           RESULTADOS PARA VENDEDOR
+      ========================== -->
+      <div class="result-section">
+        <h2>Resultado de la cotización</h2>
+
+        <div class="result-item main-price">
+          <span>Precio final por pieza</span>
+          <span id="finalPrice">$0.00</span>
+        </div>
+
+        <div class="result-item main-price">
+          <span>Total de la cotización</span>
+          <span id="totalOrderPrice">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================
+       CONFIGURACIÓN INTERNA
+       Estos valores no aparecen para el vendedor.
+    ========================== */
+
+    const FULL_SHEET_WIDTH = 122;
+    const FULL_SHEET_HEIGHT = 244;
+
+    const SECTION_WIDTH = 122;
+    const SECTION_HEIGHT = 244;
+
+    const CUTTING_PRICE = 1;
+
+    /* =========================
+       VALIDACIÓN
+    ========================== */
+
+    function isValidWholeNumber(value) {
+      return /^[1-9][0-9]*$/.test(value);
+    }
+
+    function validateInputs() {
+      const fields = [
+        "width",
+        "height",
+        "sheetPrice",
+        "quantity"
+      ];
+
+      for (let field of fields) {
+        const value = document.getElementById(field).value.trim();
+
+        if (!isValidWholeNumber(value)) {
+          return false;
+        }
+      }
+
+      const thickness = document.getElementById("thickness").value;
+
+      if (!isValidWholeNumber(thickness)) {
+        return false;
+      }
+
+      return true;
+    }
+
+    function showError() {
+      document.getElementById("errorMessage").style.display = "block";
+    }
+
+    function hideError() {
+      document.getElementById("errorMessage").style.display = "none";
+    }
+
+    /* =========================
+       LÓGICA DE ACOMODO EN LÁMINA
+    ========================== */
+
+    function piecesInArea(areaWidth, areaHeight, pieceWidth, pieceHeight) {
+      return (
+        Math.floor(areaWidth / pieceWidth) *
+        Math.floor(areaHeight / pieceHeight)
+      );
+    }
+
+    function calculatePiecesThatFit(width, height) {
+      const normalColumns = Math.floor(SECTION_WIDTH / width);
+      const normalRows = Math.floor(SECTION_HEIGHT / height);
+      const normalMainPieces = normalColumns * normalRows;
+
+      const normalUsedHeight = normalRows * height;
+      const normalLeftoverHeight = SECTION_HEIGHT - normalUsedHeight;
+
+      const normalLeftoverPieces = piecesInArea(
+        SECTION_WIDTH,
+        normalLeftoverHeight,
+        height,
+        width
+      );
+
+      const layoutNormalThenRotated =
+        normalMainPieces + normalLeftoverPieces;
+
+      const rotatedColumns = Math.floor(SECTION_WIDTH / height);
+      const rotatedRows = Math.floor(SECTION_HEIGHT / width);
+      const rotatedMainPieces = rotatedColumns * rotatedRows;
+
+      const rotatedUsedHeight = rotatedRows * width;
+      const rotatedLeftoverHeight = SECTION_HEIGHT - rotatedUsedHeight;
+
+      const rotatedLeftoverPieces = piecesInArea(
+        SECTION_WIDTH,
+        rotatedLeftoverHeight,
+        width,
+        height
+      );
+
+      const layoutRotatedThenNormal =
+        rotatedMainPieces + rotatedLeftoverPieces;
+
+      const basicNormal = piecesInArea(
+        SECTION_WIDTH,
+        SECTION_HEIGHT,
+        width,
+        height
+      );
+
+      const basicRotated = piecesInArea(
+        SECTION_WIDTH,
+        SECTION_HEIGHT,
+        height,
+        width
+      );
+
+      return Math.max(
+        basicNormal,
+        basicRotated,
+        layoutNormalThenRotated,
+        layoutRotatedThenNormal
+      );
+    }
+
+    /* =========================
+       MARGEN AUTOMÁTICO POR TAMAÑO
+    ========================== */
+
+    function getAutomaticMargin(width, height) {
+      const area = width * height;
+
+      if (area <= 500) return 120;
+      if (area <= 1500) return 100;
+      if (area <= 3000) return 80;
+      if (area <= 6000) return 60;
+      if (area <= 12000) return 45;
+
+      return 35;
+    }
+
+    /* =========================
+       SISTEMA ESPECIAL PARA FORMATOS GRANDES
+    ========================== */
+
+    function isLargeFormat(width, height) {
+      const shortSide = Math.min(width, height);
+      const longSide = Math.max(width, height);
+
+      return shortSide >= 100 && longSide >= 130;
+    }
+
+    function getLargeFormatDiscount(width, height) {
+      const longSide = Math.max(width, height);
+
+      if (longSide >= 210) return 0;
+      if (longSide >= 200) return 60;
+      if (longSide >= 190) return 80;
+      if (longSide >= 180) return 100;
+      if (longSide >= 170) return 120;
+      if (longSide >= 160) return 150;
+      if (longSide >= 150) return 200;
+      if (longSide >= 140) return 250;
+      if (longSide >= 130) return 300;
+
+      return 0;
+    }
+
+    /* =========================
+       SISTEMA ESPECIAL PARA TIRAS DE LARGO COMPLETO
+    ========================== */
+
+    function isFullLengthStrip(width, height) {
+      const shortSide = Math.min(width, height);
+      const longSide = Math.max(width, height);
+
+      return longSide === 244 && shortSide >= 60 && shortSide < 100;
+    }
+
+    function getFullLengthStripDiscount(width, height) {
+      const shortSide = Math.min(width, height);
+
+      if (shortSide >= 80 && shortSide < 100) return 50;
+      if (shortSide >= 70 && shortSide < 80) return 100;
+      if (shortSide >= 60 && shortSide < 70) return 150;
+
+      return 0;
+    }
+
+    /* =========================
+       CÁLCULO DE PRECIO
+    ========================== */
+
+    function calculatePrice() {
+      hideError();
+
+      if (!validateInputs()) {
+        showError();
+        return;
+      }
+
+      const width = Number(document.getElementById("width").value);
+      const height = Number(document.getElementById("height").value);
+      const sheetPrice = Number(document.getElementById("sheetPrice").value);
+      const quantity = Number(document.getElementById("quantity").value);
+
+      let finalPricePerPiece = 0;
+
+      if (
+        (width > FULL_SHEET_WIDTH || height > FULL_SHEET_HEIGHT) &&
+        (height > FULL_SHEET_WIDTH || width > FULL_SHEET_HEIGHT)
+      ) {
+        showError();
+        return;
+      }
+
+      if (isFullLengthStrip(width, height)) {
+        const discount = getFullLengthStripDiscount(width, height);
+
+        finalPricePerPiece = sheetPrice - discount;
+      } else if (isLargeFormat(width, height)) {
+        const discount = getLargeFormatDiscount(width, height);
+
+        finalPricePerPiece = sheetPrice - discount;
+      } else {
+        const piecesThatFit = calculatePiecesThatFit(width, height);
+
+        if (piecesThatFit <= 0) {
+          showError();
+          return;
+        }
+
+        const materialPrice = sheetPrice / piecesThatFit;
+        const margin = getAutomaticMargin(width, height);
+
+        finalPricePerPiece =
+          (materialPrice * (1 + margin / 100)) + CUTTING_PRICE;
+      }
+
+      const totalOrderPrice = finalPricePerPiece * quantity;
+
+      document.getElementById("finalPrice").textContent =
+        "$" + finalPricePerPiece.toFixed(2);
+
+      document.getElementById("totalOrderPrice").textContent =
+        "$" + totalOrderPrice.toFixed(2);
+    }
+
+    /* =========================
+       FUNCIÓN LIMPIAR
+    ========================== */
+
+    function resetForm() {
+      document.getElementById("width").value = "";
+      document.getElementById("height").value = "";
+      document.getElementById("thickness").value = "";
+      document.getElementById("sheetPrice").value = "";
+      document.getElementById("quantity").value = "";
+
+      hideError();
+
+      document.getElementById("finalPrice").textContent = "$0.00";
+      document.getElementById("totalOrderPrice").textContent = "$0.00";
+    }
+  </script>
+</body>
+</html>
